@@ -191,3 +191,57 @@ For detailed information, see:
 - `CHANGES.md` - Technical change details
 
 Happy cyber safety training! 🛡️
+
+## 🚢 Docker & Deployment
+
+### Build Docker image (Cybersafer only)
+
+In the project root (where `Dockerfile.cybersafer` lives):
+
+```bash
+docker build -f Dockerfile.cybersafer -t cybersafer .
+```
+
+### Run locally on Daisy (GPU)
+
+Assuming you have the NVIDIA Container Toolkit installed and a suitable model configured:
+
+```bash
+# Optional: use your existing config.env
+cp config.env.example config.env
+# Edit config.env if you want a different model, bits, or player
+
+# Run with GPU access
+docker run --gpus all --env-file config.env -p 8021:8021 cybersafer
+```
+
+Then open:
+
+```text
+http://localhost:8021/
+```
+
+### CPU-only mode (for Railway / Render / no-GPU hosts)
+
+For hosting platforms without GPUs, pick a smaller model and turn off 4-bit quantization:
+
+```bash
+docker run -p 8021:8021 \
+  -e CYBERS_MODEL="meta-llama/Llama-3.2-3B-Instruct" \
+  -e CYBERS_BITS="8" \
+  cybersafer
+```
+
+### Railway / Render notes
+
+- Use this repository as the deployment source.
+- Set the **Dockerfile** path to `Dockerfile.cybersafer`.
+- Expose port `8021` (or set `CYBERS_PORT` env and match it in the service settings).
+- Configure environment variables in your service:
+  - `CYBERS_MODEL` – model ID / path
+  - `CYBERS_BITS` – `4` (GPU) or `8` (CPU)
+  - `CYBERS_PLAYER` – e.g. `players/mentor.json`
+  - (Optional) `CYBERS_HOST`, `CYBERS_PORT`
+
+On these platforms, you’ll usually be running **CPU-only**, so prefer the 1B–3B models for responsiveness.
+

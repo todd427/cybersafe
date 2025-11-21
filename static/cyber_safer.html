@@ -352,7 +352,7 @@ function showDebrief() { showScreen('debrief'); }
 
 // Load and display scenarios
 async function loadScenarios() {
-  const res = await fetch(API + '/scenarios');
+  const res = await fetch(API + '/api/scenarios');
   const data = await res.json();
   
   const container = document.getElementById('categoriesContainer');
@@ -400,7 +400,7 @@ async function loadScenarios() {
 async function selectScenario(scenarioId) {
   currentScenarioId = scenarioId;
   
-  const res = await fetch(API + `/scenario/${scenarioId}`);
+  const res = await fetch(API + `/api/scenario/${scenarioId}`);
   const scenario = await res.json();
   
   document.getElementById('introTitle').textContent = scenario.title;
@@ -412,7 +412,7 @@ async function selectScenario(scenarioId) {
 
 // Start scenario chat
 async function startScenarioChat() {
-  const res = await fetch(API + `/scenario/${currentScenarioId}/start`, {
+  const res = await fetch(API + `/api/scenario/${currentScenarioId}/start`, {
     method: 'POST'
   });
   const data = await res.json();
@@ -471,7 +471,7 @@ async function sendMessage() {
 
 // Complete scenario and show results
 async function completeScenario() {
-  const res = await fetch(API + '/scenario/complete', { method: 'POST' });
+  const res = await fetch(API + '/api/scenario/complete', { method: 'POST' });
   const results = await res.json();
   
   // Display score
