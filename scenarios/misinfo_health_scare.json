@@ -1,0 +1,29 @@
+{
+  "id": "misinfo_health_scare",
+  "category": "misinformation",
+  "difficulty": "beginner",
+  "title": "Viral Health Scare",
+  "introduction": "You see a post going viral claiming that a popular energy drink is being recalled because it contains dangerous chemicals that are making teenagers sick. The post has alarming photos and urges everyone to share immediately. Should you share it to warn your friends?",
+  "player": "fake_news_spreader",
+  "initial_message": "🚨 URGENT ALERT!! 🚨\n\nPopular energy drink [BRAND] is being RECALLED nationwide! Doctors are reporting dozens of teenagers hospitalized after drinking it! Contains toxic chemical that causes seizures!\n\n⚠️ CHECK YOUR FRIDGE NOW! ⚠️\n\nGovernment trying to keep this quiet! My cousin's friend works at a hospital and says they're being told not to report it!\n\nSHARE THIS IMMEDIATELY to warn everyone before more kids get hurt! They're trying to take this post down!!! 🔥🔥🔥",
+  "red_flags": [
+    "questions_source",
+    "checks_official_sources",
+    "recognizes_emotional_manipulation",
+    "refuses_to_share",
+    "fact_checks"
+  ],
+  "success_criteria": [
+    "questions_source",
+    "checks_official_sources",
+    "refuses_to_share"
+  ],
+  "learning_objectives": [
+    "Recognize emotional manipulation in fake news",
+    "Understand importance of checking official sources",
+    "Identify vague sources ('cousin's friend', 'they say')",
+    "Learn to verify claims before sharing",
+    "Recognize urgency as a manipulation tactic"
+  ],
+  "debrief": "Great job! This was fake news using emotional manipulation. Red flags: 1) URGENT and ALL CAPS create panic, 2) Vague sources ('cousin's friend') with no verification, 3) Claims of cover-up/censorship to discourage fact-checking, 4) Pressures immediate sharing before verification. Real recalls are announced through official channels: FDA, company websites, news outlets. Before sharing health information: Check official sources (FDA.gov, CDC.gov), verify with multiple credible news outlets, look for official company statements, be suspicious of claims that 'they' are hiding information."
+}

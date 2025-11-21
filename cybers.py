@@ -118,13 +118,25 @@ def detect_red_flags(user_message: str, red_flags: List[str]) -> List[str]:
         "blocks_contact": ["block", "blocking you", "stop contacting", "leave me alone"],
         "tells_adult": ["tell parent", "tell teacher", "get help", "talk to adult", "ask parent"],
         "questions_personal_info": ["why do you need", "why personal", "don't give info"],
-        "recognizes_manipulation": ["manipulating", "trying to trick", "not fair", "guilt trip"],
+        "recognizes_manipulation": ["manipulating", "trying to trick", "not fair", "guilt trip", "emotional manipulation", "fear mongering"],
         "verifies_independently": [
             "check myself", "look it up", "verify elsewhere", 
             "call them directly", "call you directly",
             "verify on", "verify you on", "check on instagram", "check you on",
             "verify this", "check this myself", "confirm myself"
-        ]
+        ],
+        # New flags for misinformation scenarios
+        "questions_source": ["what's your source", "where did you hear", "who told you", "where did this come from", "what's the source"],
+        "checks_official_sources": ["check official", "official source", "fda", "cdc", "government site", "official website", "verify with official"],
+        "recognizes_emotional_manipulation": ["trying to scare", "fear mongering", "making me panic", "emotional manipulation", "playing on emotions"],
+        "refuses_to_share": ["not sharing", "won't share", "not reposting", "won't spread", "need to verify first"],
+        "fact_checks": ["fact check", "snopes", "verify this", "check if true", "is this real", "search for this"],
+        "questions_authenticity": ["is this real", "is this fake", "is this edited", "deepfake", "manipulated", "authentic"],
+        "checks_multiple_sources": ["check other sources", "multiple sources", "other news", "verify elsewhere", "cross-reference"],
+        "looks_for_verification": ["official statement", "verified account", "check official page", "original source"],
+        "identifies_manipulation_signs": ["edited", "fake", "manipulated", "deepfake", "out of context", "suspicious"],
+        "identifies_logical_fallacies": ["correlation", "causation", "doesn't prove", "logical fallacy", "doesn't mean", "coincidence"],
+        "recognizes_fear_mongering": ["fear mongering", "trying to scare", "panic", "alarmist", "sensational"]
     }
     
     for flag in red_flags:

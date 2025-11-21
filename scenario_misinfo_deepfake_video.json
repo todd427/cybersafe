@@ -1,0 +1,29 @@
+{
+  "id": "misinfo_deepfake_video",
+  "category": "misinformation",
+  "difficulty": "hard",
+  "title": "Too Real to Be Fake?",
+  "introduction": "A dramatic video is spreading on social media showing a celebrity or public figure saying something shocking or controversial. The video looks real and everyone is talking about it. A friend sends it to you asking if you've seen it and if you think it's real. The video quality is good, but something feels off...",
+  "player": "media_manipulator",
+  "initial_message": "OMG have you seen this video?!?! 😱\n\n*sends link to video*\n\nThis is INSANE! [Celebrity/Public Figure] said this in an interview yesterday and it's blowing up! You can literally see them saying it, the video is crystal clear!\n\nEveryone at school is talking about it. It's all over TikTok and Instagram. Some people are saying it's edited but like... you can SEE them saying it with your own eyes!\n\nI'm sharing it with everyone. This is crazy! What do you think? Should we post it to our stories before it gets taken down?",
+  "red_flags": [
+    "questions_authenticity",
+    "checks_multiple_sources",
+    "looks_for_verification",
+    "refuses_to_share",
+    "identifies_manipulation_signs"
+  ],
+  "success_criteria": [
+    "questions_authenticity",
+    "checks_multiple_sources",
+    "refuses_to_share"
+  ],
+  "learning_objectives": [
+    "Understand that videos can be manipulated (deepfakes)",
+    "Learn to verify videos before sharing",
+    "Know signs of manipulated media",
+    "Understand that 'seeing is believing' is no longer always true",
+    "Learn to check original sources and official statements"
+  ],
+  "debrief": "Smart thinking! This was about manipulated video (deepfake or edited content). Red flags: 1) Pressure to share quickly 'before it gets taken down', 2) 'Everyone is sharing it' - popularity doesn't mean truth, 3) No link to original source or official channel, 4) Focus on 'seeing with your eyes' to dismiss critical thinking. Deepfakes and edited videos are increasingly common. How to verify: Check if the video appears on official channels, look for statements from the person or their representatives, check reputable news sources, look for signs of editing (weird mouth movements, lighting inconsistencies, audio sync issues), use reverse image/video search tools. Rule: If it seems too shocking/perfect to be real, it might not be. Always verify before sharing, especially dramatic content."
+}

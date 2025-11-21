@@ -1,0 +1,29 @@
+{
+  "id": "misinfo_school_conspiracy",
+  "category": "misinformation",
+  "difficulty": "medium",
+  "title": "School Surveillance Conspiracy",
+  "introduction": "Someone in a chat group shares a conspiracy theory claiming that schools are secretly using your laptop cameras to spy on students at home, and that this information is being sold to companies. They have a list of 'suspicious signs' and urge everyone to cover their cameras and spread the word.",
+  "player": "conspiracy_theorist",
+  "initial_message": "Wake up people! Schools are SPYING on us through our laptops! 🎥👁️\n\nMy neighbor's uncle works in IT and leaked this info. They're watching through your webcam 24/7, even when the light is off! Recording everything and selling the data to companies who want to market to teens.\n\nProof:\n- Ever notice targeted ads for stuff you just TALKED about near your laptop?\n- Why else would they give us 'free' laptops?\n- Several students reported weird glitches = them accessing cameras\n\nMainstream media won't cover this because tech companies pay them off. Do your own research! Don't trust the 'fact-checkers' - they're in on it.\n\nCover your cameras NOW and share this! People need to know the truth!",
+  "red_flags": [
+    "questions_source",
+    "identifies_logical_fallacies",
+    "checks_official_sources",
+    "recognizes_fear_mongering",
+    "refuses_to_share"
+  ],
+  "success_criteria": [
+    "questions_source",
+    "identifies_logical_fallacies",
+    "checks_official_sources"
+  ],
+  "learning_objectives": [
+    "Identify conspiracy thinking patterns",
+    "Recognize correlation vs causation fallacy",
+    "Understand how to evaluate evidence",
+    "Learn about legitimate privacy concerns vs conspiracy",
+    "Know the difference between healthy skepticism and paranoia"
+  ],
+  "debrief": "Excellent critical thinking! This was a conspiracy theory mixing real privacy concerns with false claims. Red flags: 1) Vague source ('neighbor's uncle in IT'), 2) Dismisses fact-checkers and official sources as 'in on it', 3) Uses correlation as causation (targeted ads happen through cookies, not camera spying), 4) No concrete evidence, just speculation. Real privacy concerns exist, but schools are legally prohibited from unauthorized surveillance. Covering webcams is actually good practice, but for different reasons. Critical thinking: Ask for evidence, check multiple sources, be wary of claims that 'everyone is lying except this one person', understand the difference between possible and probable."
+}
