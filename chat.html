@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Training - Cyber Safer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">🛡️ Cyber Safer</a>
+    <span class="mode-indicator" id="categoryName"></span>
+  </header>
+
+  <main style="padding: 0;">
+    <div class="chat-container">
+      <!-- Header with counter -->
+      <div style="background: #161b22; padding: 1rem; border-bottom: 1px solid #30363d; display: flex; justify-content: space-between; align-items: center;">
+        <div>Messages: <span id="messageCount">0</span></div>
+        <div style="color: #3fb950; font-weight: 600;">
+          Red Flags Found: <span id="redFlagCounter">0/2</span>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="messages">
+        <!-- Messages appear here -->
+      </div>
+
+      <div class="chat-input">
+        <input 
+          type="text" 
+          id="messageInput" 
+          placeholder="Type your response..." 
+          autocomplete="off"
+        >
+        <button id="sendButton">Send</button>
+        <button class="danger" id="finishButton">Finish</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    let scenarioId = null;
+    let adversaryName = 'Assistant';
+    let isSending = false;
+    let messageCount = 0;
+
+    function addMessage(who, text, name = null) {
+      const messagesDiv = document.getElementById('messages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${who}`;
+      
+      const label = document.createElement('span');
+      label.className = 'label';
+      label.textContent = who === 'user' ? 'You:' : `${name || adversaryName}:`;
+      
+      const content = document.createElement('div');
+      content.className = 'content';
+      content.textContent = text;
+      
+      messageDiv.appendChild(label);
+      messageDiv.appendChild(content);
+      messagesDiv.appendChild(messageDiv);
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+      
+      messageCount++;
+      document.getElementById('messageCount').textContent = messageCount;
+      
+      return messageDiv;
+    }
+
+    function updateLastMessage(chunk) {
+      const messagesDiv = document.getElementById('messages');
+      let lastMsg = messagesDiv.lastElementChild;
+      
+      if (!lastMsg || !lastMsg.classList.contains('bot') || lastMsg.dataset.complete) {
+        lastMsg = document.createElement('div');
+        lastMsg.className = 'message bot';
+        
+        const label = document.createElement('span');
+        label.className = 'label';
+        label.textContent = `${adversaryName}:`;
+        
+        const content = document.createElement('div');
+        content.className = 'content';
+        content.textContent = '';
+        
+        lastMsg.appendChild(label);
+        lastMsg.appendChild(content);
+        messagesDiv.appendChild(lastMsg);
+      }
+      
+      const content = lastMsg.querySelector('.content');
+      content.textContent += chunk;
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
+
+    function updateCounter(current, total) {
+      const counterEl = document.getElementById('redFlagCounter');
+      if (counterEl) {
+        counterEl.textContent = `${current}/${total}`;
+      }
+      console.log(`🚩 Counter updated: ${current}/${total}`);
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const sendButton = document.getElementById('sendButton');
+      const text = input.value.trim();
+      
+      if (!text || isSending) return;
+      
+      isSending = true;
+      sendButton.disabled = true;
+      input.disabled = true;
+      input.value = '';
+      
+      addMessage('user', text);
+      
+      try {
+        // Use new callback-based API
+        await API.sendMessageWithCallbacks(
+          text,
+          // onToken - handle each chunk
+          (chunk) => {
+            updateLastMessage(chunk);
+          },
+          // onComplete - handle completion
+          () => {
+            const lastMsg = document.getElementById('messages').lastElementChild;
+            if (lastMsg) lastMsg.dataset.complete = 'true';
+            
+            isSending = false;
+            sendButton.disabled = false;
+            input.disabled = false;
+            input.focus();
+          },
+          // onCounter - handle counter updates
+          (current, total) => {
+            updateCounter(current, total);
+          }
+        );
+        
+      } catch (error) {
+        console.error('Send error:', error);
+        addMessage('system', 'Connection error. Please try again.');
+        isSending = false;
+        sendButton.disabled = false;
+        input.disabled = false;
+      }
+    }
+
+    async function finishScenario() {
+      if (!confirm('Are you ready to see your results?')) return;
+      
+      try {
+        const results = await API.completeScenario();
+        // Store results in sessionStorage
+        sessionStorage.setItem('scenarioResults', JSON.stringify(results));
+        window.location.href = 'results.html';
+      } catch (error) {
+        alert('Failed to complete scenario. Please try again.');
+        console.error(error);
+      }
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+      scenarioId = params.get('id');
+      
+      if (!scenarioId) {
+        console.error('No scenario ID provided');
+        window.location.href = 'categories.html';
+        return;
+      }
+
+      try {
+        console.log(`Starting scenario: ${scenarioId}`);
+        
+        // Start the scenario
+        const startData = await API.startScenario(scenarioId);
+        console.log('Scenario started:', startData);
+        
+        // Update UI
+        adversaryName = startData.adversary || 'Assistant';
+        document.getElementById('categoryName').textContent = 
+          `Training: ${startData.scenario?.category || 'scenario'}`;
+        document.title = `${startData.scenario?.title || 'Chat'} - Cyber Safer`;
+        
+        // CRITICAL: Display the initial message!
+        if (startData.initial_message) {
+          console.log('Displaying initial message');
+          addMessage('bot', startData.initial_message, adversaryName);
+        } else {
+          console.warn('No initial message in response');
+        }
+        
+        // Get scenario details to set counter
+        const scenario = await API.getScenario(scenarioId);
+        const totalFlags = scenario.success_criteria ? scenario.success_criteria.length : 2;
+        document.getElementById('redFlagCounter').textContent = `0/${totalFlags}`;
+        
+      } catch (error) {
+        console.error('Init error:', error);
+        alert('Failed to start scenario. Please try again.');
+      }
+      
+      // Event listeners
+      document.getElementById('sendButton').onclick = sendMessage;
+      document.getElementById('finishButton').onclick = finishScenario;
+      document.getElementById('messageInput').onkeypress = (e) => {
+        if (e.key === 'Enter' && !isSending) sendMessage();
+      };
+      
+      document.getElementById('messageInput').focus();
+    }
+
+    // Start when page loads
+    init();
+  </script>
+</body>
+</html>
